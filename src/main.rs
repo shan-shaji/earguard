@@ -105,7 +105,7 @@ fn parse_args(args: &[String]) -> Result<(String, Config), String> {
         threshold: 85.0,
         max_db: 100.0,
         sustain: Duration::from_secs(5),
-        remind: Duration::from_secs(600),
+        remind: Duration::from_secs(300),
         include: vec![],
         exclude: vec![],
     };

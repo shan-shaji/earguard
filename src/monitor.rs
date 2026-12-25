@@ -1,4 +1,4 @@
-//! Decides when to alert. Pure logic, with time passed in.
+//! Decides when to alert.
 
 use std::time::{Duration, Instant};
 
@@ -21,7 +21,12 @@ pub struct Monitor {
 
 impl Monitor {
     pub fn new(sustain: Duration, remind: Duration) -> Self {
-        Self { sustain, remind, loud_since: None, last_alert: None }
+        Self {
+            sustain,
+            remind,
+            loud_since: None,
+            last_alert: None,
+        }
     }
 
     /// Returns the level to alert about, if an alert is due.
@@ -41,7 +46,9 @@ impl Monitor {
         };
         let since = *self.loud_since.get_or_insert(now);
         let sustained = now.duration_since(since) >= self.sustain;
-        let due = self.last_alert.is_none_or(|t| now.duration_since(t) >= self.remind);
+        let due = self
+            .last_alert
+            .is_none_or(|t| now.duration_since(t) >= self.remind);
         if sustained && due {
             self.last_alert = Some(now);
             return Some(db);
