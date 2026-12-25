@@ -71,7 +71,9 @@ pub fn message(device: &str, db: f64) -> String {
     } else {
         "1 minute".into()
     };
-    format!("{device} is at about {db:.0} dB. Safe limit is roughly {limit} a day. Turn it down.")
+    format!(
+        "{device} is at about {db:.0} dB. At this volume, try to listen for less than about {limit} a day in total."
+    )
 }
 
 #[cfg(test)]
