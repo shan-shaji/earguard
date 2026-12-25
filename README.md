@@ -1,7 +1,9 @@
 # earguard
 
+> Built using an LLM. Not heavily tested, so run at your own risk.
+
 Notifies you when your headphone volume is high enough to risk hearing damage.
-Runs on macOS and Linux, with no crate dependencies.
+Runs on macOS and Linux. 
 
     cargo install --path .
     earguard status        # current device and estimated level
